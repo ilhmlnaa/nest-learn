@@ -12,9 +12,17 @@ import {
 } from '@nestjs/common';
 import type { HttpRedirectResponse } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import { UserService } from './user.service';
 
 @Controller('/api/users')
 export class UserController {
+  constructor(private readonly userService: UserService) {}
+
+  @Get('/hello')
+  sayHello(@Query('name') name: string): string {
+    return this.userService.sayHello(name || 'Guest');
+  }
+
   @Get('/view/hello')
   viewHello(@Query('name') name: string, @Res() response: Response) {
     response.render('index.html', {
